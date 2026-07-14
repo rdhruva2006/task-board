@@ -1,0 +1,20 @@
+<div class="login-wrap">
+  <form class="login-card" (ngSubmit)="submit()">
+    <h1>Task Board</h1>
+    <p class="subtitle">Sign in to continue</p>
+
+    <label>Username</label>
+    <input type="text" name="username" [(ngModel)]="username" required placeholder="e.g. admin" />
+
+    <label>Password</label>
+    <input type="password" name="password" [(ngModel)]="password" required placeholder="e.g. admin123" />
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Signing in...' : 'Sign in' }}
+    </button>
+
+    <p class="hint">Demo credentials: admin / admin123</p>
+  </form>
+</div>
